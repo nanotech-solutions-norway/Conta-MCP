@@ -36,3 +36,4 @@ jobs:
           php -n -v
           python3 -I suite/tests/conta98-restore.py historical
           python3 -I suite/tests/conta98-isolation.py
+          python3 -I suite/tests/conta98-fencing.py -v
