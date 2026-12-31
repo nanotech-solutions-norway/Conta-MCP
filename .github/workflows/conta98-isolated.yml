@@ -1,0 +1,38 @@
+name: Conta 98 isolated code recovery and ledger characterization
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/conta98-isolated.yml'
+      - 'tests/conta98-*'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: suite
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: historical
+          ref: 7d97a6330e4aff5a6e251ad19d717d7408cf3825
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: inspected
+          ref: 19d8b9fd3e7aec7fec7405df2ffec0e72839c9ac
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          ref: 9c5b83cd5bc6a027b0f86f141ebf5a098bd52a7d
+          persist-credentials: false
+      - name: Offline synthetic characterization only
+        run: |
+          set -eu
+          php -n -v
+          python3 -I suite/tests/conta98-restore.py historical
+          python3 -I suite/tests/conta98-isolation.py
